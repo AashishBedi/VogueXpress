@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VogueXpress – Coming Soon</title>
+  <meta name="description" content="VogueXpress – India's premium destination for luxury watches, designer shades, belts & exclusive car art prints. Something extraordinary is coming." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96e;
+      --gold-dark: #8a6a20;
+      --cream: #f5f0e8;
+      --dark: #0a0a0a;
+      --dark-2: #111111;
+      --dark-3: #1a1a1a;
+      --dark-4: #222222;
+      --text-muted: #666;
+      --text-light: #aaa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ─── CANVAS PARTICLES ─── */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-badge {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dark);
+      padding: 4px 12px;
+      border-radius: 50px;
+      background: rgba(201,168,76,0.07);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 80% 70%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 20% 60%, rgba(201,168,76,0.03) 0%, transparent 60%);
+    }
+
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      filter: saturate(0);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+
+    .hero-eyebrow::after {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-title .x-letter {
+      color: var(--gold);
+      display: inline-block;
+      animation: pulseGold 3s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      color: var(--text-light);
+      margin-bottom: 40px;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 8px 18px;
+      border-radius: 50px;
+      background: rgba(201,168,76,0.05);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      background: rgba(201,168,76,0.15);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ─── ARRIVING SOON ─── */
+    .arriving-soon {
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1s forwards;
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arriving-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 36px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      background: rgba(201,168,76,0.07);
+      backdrop-filter: blur(12px);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      box-shadow: 0 0 40px rgba(201,168,76,0.12), inset 0 0 20px rgba(201,168,76,0.04);
+    }
+
+    .arriving-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold);
+      animation: pulseDot 1.8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ─── EMAIL FORM ─── */
+    .email-section {
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.2s forwards;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .email-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .email-form {
+      display: flex;
+      gap: 0;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s;
+    }
+
+    .email-form:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+    }
+
+    .email-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 16px 20px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .email-input::placeholder { color: var(--text-muted); }
+
+    .email-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border: none;
+      padding: 16px 28px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dark);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .email-btn:hover {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      transform: scale(1.02);
+    }
+
+    .email-note {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .success-msg {
+      display: none;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      margin-top: 12px;
+      padding: 12px 20px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 6px;
+      background: rgba(201,168,76,0.06);
+    }
+
+    /* ─── SCROLL HINT ─── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s ease 2s forwards;
+      cursor: pointer;
+    }
+
+    .scroll-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-mouse {
+      width: 22px;
+      height: 34px;
+      border: 1.5px solid rgba(201,168,76,0.4);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .scroll-wheel {
+      width: 3px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 3px;
+      animation: scrollWheel 1.6s ease-in-out infinite;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-section {
+      position: relative;
+      z-index: 1;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden;
+      background: rgba(201,168,76,0.03);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: marqueeAnim 20s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 24px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .marquee-item .dot {
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── PRODUCTS PREVIEW ─── */
+    .products-section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: default;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(201,168,76,0.25);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--dark-3);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: saturate(0.7) brightness(0.85);
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.07);
+      filter: saturate(1) brightness(0.95);
+    }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    }
+
+    .coming-chip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid var(--gold-dark);
+      color: var(--gold-light);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 50px;
+      backdrop-filter: blur(8px);
+    }
+
+    .product-body {
+      padding: 20px 22px 24px;
+    }
+
+    .product-icon {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .product-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .product-line {
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-top: 14px;
+      transition: width 0.4s ease;
+    }
+
+    .product-card:hover .product-line { width: 56px; }
+
+    /* ─── FEATURES ─── */
+    .features-section {
+      position: relative;
+      z-index: 1;
+      padding: 60px 48px 100px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .feature-item {
+      background: var(--dark-2);
+      padding: 36px 28px;
+      text-align: center;
+      transition: background 0.3s ease;
+    }
+
+    .feature-item:hover { background: var(--dark-3); }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .feature-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── SOCIAL ─── */
+    .social-section {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 24px 100px;
+    }
+
+    .social-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.02);
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      border-color: rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.06);
+      transform: translateY(-3px);
+    }
+
+    .social-link svg { width: 18px; height: 18px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 16px;
+    }
+
+    footer .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    footer .footer-brand span { color: var(--gold); }
+
+    footer .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    footer .footer-right {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── GOLD HORIZONTAL RULE ─── */
+    .gold-hr {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 0 auto 24px;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { color: var(--gold); text-shadow: 0 0 20px rgba(201,168,76,0.3); }
+      50% { color: var(--gold-light); text-shadow: 0 0 40px rgba(201,168,76,0.6); }
+    }
+
+    @keyframes scrollWheel {
+      0%   { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(10px); opacity: 0; }
+    }
+
+    @keyframes marqueeAnim {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .products-section, .features-section { padding: 60px 20px; }
+      footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Vogue<span>X</span>press</div>
+  <div class="nav-badge">Coming Soon</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-image"></div>
+
+  <p class="hero-eyebrow">India's Premium Lifestyle Store</p>
+
+  <h1 class="hero-title">
+    Vogue<span class="x-letter">X</span>press
+  </h1>
+
+  <p class="hero-subtitle">Wear the Extraordinary. Live the Style.</p>
+
+  <div class="hero-tags">
+    <span class="tag">⌚ Watches</span>
+    <span class="tag">🕶 Shades</span>
+    <span class="tag">👜 Belts</span>
+    <span class="tag">🚗 Car Prints</span>
+    <span class="tag">🚚 Pan India Delivery</span>
+  </div>
+
+  <!-- ARRIVING SOON -->
+  <div class="arriving-soon">
+    <div class="arriving-badge">
+      <span class="arriving-dot"></span>
+      Arriving Soon
+      <span class="arriving-dot"></span>
+    </div>
+  </div>
+
+
+
+  <!-- SCROLL HINT -->
+  <div class="scroll-hint" onclick="document.querySelector('.marquee-section').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span>
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span class="dot"></span><span>Premium Watches</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Designer Shades</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Luxury Belts</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Car Art Prints</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Pan India Delivery</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>DM to Order</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>By Ishaan Bedi</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>voguexpress.in</span></div>
+    <!-- duplicated for seamless loop -->
+    <div class="marquee-item"><span class="dot"></span><span>Premium Watches</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Designer Shades</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Luxury Belts</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Car Art Prints</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>Pan India Delivery</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>DM to Order</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>By Ishaan Bedi</span></div>
+    <div class="marquee-item"><span class="dot"></span><span>voguexpress.in</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS PREVIEW -->
+<section class="products-section">
+  <div class="section-header">
+    <span class="section-tag">What's Coming</span>
+    <div class="gold-hr"></div>
+    <h2 class="section-title">Curated for the Bold</h2>
+    <p class="section-desc">
+      Handpicked accessories and art prints that define your style.
+      Every piece, a statement.
+    </p>
+  </div>
+
+  <div class="products-grid">
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="assets/hero.png" alt="Premium accessories collection" loading="lazy" />
+        <div class="product-overlay"></div>
+        <span class="coming-chip">Coming Soon</span>
+      </div>
+      <div class="product-body">
+        <div class="product-icon">⌚</div>
+        <div class="product-name">Premium Watches</div>
+        <div class="product-desc">Timepieces that elevate every outfit. From minimalist to statement, find your signature look.</div>
+        <div class="product-line"></div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="assets/shades.png" alt="Designer sunglasses collection" loading="lazy" />
+        <div class="product-overlay"></div>
+        <span class="coming-chip">Coming Soon</span>
+      </div>
+      <div class="product-body">
+        <div class="product-icon">🕶</div>
+        <div class="product-name">Designer Shades</div>
+        <div class="product-desc">Be the vibe. Iconic silhouettes and bold frames that turn heads wherever you go.</div>
+        <div class="product-line"></div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="assets/hero.png" alt="Luxury belts" loading="lazy" style="object-position: center 40%;" />
+        <div class="product-overlay"></div>
+        <span class="coming-chip">Coming Soon</span>
+      </div>
+      <div class="product-body">
+        <div class="product-icon">👜</div>
+        <div class="product-name">Luxury Belts</div>
+        <div class="product-desc">Crafted to complete the look. Premium leather belts with signature hardware.</div>
+        <div class="product-line"></div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="assets/prints.png" alt="Car art prints" loading="lazy" />
+        <div class="product-overlay"></div>
+        <span class="coming-chip">Coming Soon</span>
+      </div>
+      <div class="product-body">
+        <div class="product-icon">🚗</div>
+        <div class="product-name">Car Art Prints</div>
+        <div class="product-desc">Frame your passion. Exclusive BMW, GTR, Porsche & Bugatti prints for every car enthusiast.</div>
+        <div class="product-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-item">
+      <span class="feature-icon">🚚</span>
+      <div class="feature-title">Pan India Delivery</div>
+      <div class="feature-desc">Fast, reliable shipping to every corner of India — no matter where you are.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">✔️</span>
+      <div class="feature-title">Curated Quality</div>
+      <div class="feature-desc">Every product is handpicked and quality-checked before it reaches you.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">💬</span>
+      <div class="feature-title">Easy Ordering</div>
+      <div class="feature-desc">DM us on Instagram — simple, personal, and hassle-free ordering experience.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🔒</span>
+      <div class="feature-title">Secure Payments</div>
+      <div class="feature-desc">Your payments are always safe. Multiple payment options available across India.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social-section">
+  <p class="social-title">Follow us for live drops & exclusive previews</p>
+  <div class="social-links">
+    <a href="https://instagram.com/voguexpress.in" target="_blank" rel="noopener" class="social-link" id="instagram-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      @voguexpress.in
+    </a>
+    <a href="mailto:hello@voguexpress.in" class="social-link" id="email-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      hello@voguexpress.in
+    </a>
+    <a href="https://wa.me/917814100138" target="_blank" rel="noopener" class="social-link" id="whatsapp-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      +91 78141 00138
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Vogue<span>X</span>press</div>
+  <div class="footer-copy">© 2026 VogueXpress. All rights reserved.</div>
+  <div class="footer-right">Made with ❤️ in India</div>
+</footer>
+
+<script>
+  // ─── PARTICLES ───
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 1.8 + 0.3;
+      this.speedX = (Math.random() - 0.5) * 0.3;
+      this.speedY = (Math.random() - 0.5) * 0.3;
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.gold = Math.random() > 0.6;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.gold
+        ? `rgba(201, 168, 76, ${this.opacity})`
+        : `rgba(255, 255, 255, ${this.opacity * 0.5})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+
+
+  // ─── EMAIL FORM ───
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('notify-btn');
+    const msg = document.getElementById('success-msg');
+    btn.textContent = '✓ Done!';
+    btn.style.background = 'linear-gradient(135deg, #4ade80, #16a34a)';
+    msg.style.display = 'block';
+    document.getElementById('email-input').disabled = true;
+    btn.disabled = true;
+  }
+
+  // ─── INTERSECTION ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .feature-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
